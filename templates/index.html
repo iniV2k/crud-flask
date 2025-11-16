@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <form action="/" method="POST">
+        <input type="text" name="nome" placeholder="Digite seu nome">
+        <button type="submit">Enviar</button>
+    </form>
+
+    {% if usuarios %}
+        <h1>Usuários cadastrados:</h1>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th class="col-acoes">Ações</th>
+                </tr>
+            </thead>
+            <tbody>            
+            {% for usuario in usuarios %}
+                <tr>
+                    <td>{{ usuario[0] }}</td>
+                    <td>{{ usuario[1] }}</td>
+                    <td class="actions">
+                        <a href="{{ url_for('edit', id=usuario[0]) }}">Editar</a>
+                        <form action="{{ url_for('delete', id=usuario[0]) }}", method="POST">
+                            <button type="submit" class="delete-btn" onclick="return confirm('Tem certeza que deseja remover este usuário?')">
+                                Remover
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Nenhum usuário cadastrado.</p>
+    {% endif %}
+</body>
+</html>
